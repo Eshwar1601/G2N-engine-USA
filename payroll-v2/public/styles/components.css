@@ -1,0 +1,621 @@
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENTS CSS - FORM FIELDS, BUTTONS, INPUTS
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   FORM FIELDS
+   ═══════════════════════════════════════════════════════════════ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.field-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.field-label-required {
+  color: var(--color-danger);
+  margin-left: 2px;
+}
+
+.field-description {
+  font-size: 11.5px;
+  color: var(--color-text-tertiary);
+  margin-top: -4px;
+}
+
+.field-error {
+  font-size: 11.5px;
+  color: var(--color-danger);
+  display: none;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-top: -4px;
+}
+
+.field-error.show {
+  display: flex;
+}
+
+.field-error::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-danger);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TEXT INPUTS, SELECT, TEXTAREA
+   ═══════════════════════════════════════════════════════════════ */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  height: 36px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 0 var(--spacing-md);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  outline: none;
+  width: 100%;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder,
+input[type="number"]::placeholder,
+input[type="date"]::placeholder,
+textarea::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+input[type="text"]:disabled,
+input[type="email"]:disabled,
+input[type="password"]:disabled,
+input[type="number"]:disabled,
+input[type="date"]:disabled,
+select:disabled,
+textarea:disabled {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-tertiary);
+  cursor: not-allowed;
+  border-color: var(--color-border-light);
+}
+
+input.has-error,
+select.has-error,
+textarea.has-error {
+  border-color: var(--color-danger);
+}
+
+input.has-error:focus,
+select.has-error:focus,
+textarea.has-error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+  border-color: var(--color-danger);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SELECT STYLING
+   ═══════════════════════════════════════════════════════════════ */
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-md) center;
+  padding-right: 30px;
+  cursor: pointer;
+}
+
+select:disabled {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-tertiary);
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TEXTAREA
+   ═══════════════════════════════════════════════════════════════ */
+
+textarea {
+  height: auto;
+  min-height: 100px;
+  resize: vertical;
+  padding: var(--spacing-md);
+  font-family: monospace;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EMPLOYEE INPUT (Underline Style)
+   ═══════════════════════════════════════════════════════════════ */
+
+.emp-input {
+  height: 36px;
+  border: none !important;
+  border-bottom: 1.5px solid var(--color-border-light) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 var(--spacing-sm);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  background: transparent;
+  outline: none;
+  width: 100%;
+  transition: border-color var(--transition-fast);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.emp-input:focus {
+  border-bottom-color: var(--color-primary) !important;
+  box-shadow: none !important;
+}
+
+.emp-input.has-error {
+  border-bottom-color: var(--color-danger) !important;
+}
+
+.emp-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.emp-input:disabled {
+  color: var(--color-text-tertiary);
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.btn {
+  height: 34px;
+  padding: 0 var(--spacing-xl);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Button Variants */
+
+.btn-cancel {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-medium);
+  color: var(--color-text-primary);
+}
+
+.btn-cancel:hover {
+  border-color: var(--color-text-secondary);
+  background-color: var(--color-bg-secondary);
+}
+
+.btn-save {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-medium);
+  color: var(--color-text-primary);
+}
+
+.btn-save:hover {
+  border-color: var(--color-text-secondary);
+  background-color: var(--color-bg-secondary);
+}
+
+.btn-save-done {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+  cursor: default;
+}
+
+.btn-save-done:hover {
+  background-color: var(--color-bg-primary);
+  border-color: var(--color-success);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  color: var(--color-text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-border-light);
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: var(--color-danger-light);
+  border-color: var(--color-danger-light);
+}
+
+.btn-sm {
+  height: 28px;
+  padding: 0 var(--spacing-md);
+  font-size: 12px;
+}
+
+.btn-lg {
+  height: 40px;
+  padding: 0 var(--spacing-2xl);
+  font-size: 14px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CURRENCY INPUT WRAPPER
+   ═══════════════════════════════════════════════════════════════ */
+
+.curr-wrap {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  overflow: hidden;
+  width: 100%;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.curr-wrap:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.curr-symbol {
+  padding: 0 var(--spacing-md);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  user-select: none;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border-light);
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.curr-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 var(--spacing-md);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  background: transparent;
+  height: 100%;
+  min-width: 0;
+}
+
+.curr-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   YES/NO BUTTON GROUP
+   ═══════════════════════════════════════════════════════════════ */
+
+.yn-group {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.yn-opt {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 1px solid var(--color-border-light);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  transition: all var(--transition-fast);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.yn-opt:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.yn-opt.sel {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+.yn-radio {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.yn-opt.sel .yn-radio {
+  border-color: var(--color-primary);
+}
+
+.yn-opt.sel .yn-radio::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOGGLE SWITCH
+   ═══════════════════════════════════════════════════════════════ */
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-bg-secondary);
+  max-width: 904px;
+}
+
+.toggle-row:last-child {
+  border-bottom: none;
+}
+
+.toggle-label {
+  font-size: 13px;
+  color: var(--color-text-primary);
+}
+
+.toggle {
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background-color: var(--color-border-light);
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--transition-fast);
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+}
+
+.toggle.on {
+  background-color: var(--color-primary);
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: white;
+  transition: left var(--transition-fast);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.toggle.on::after {
+  left: 21px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHIP / TAG SELECTOR
+   ═══════════════════════════════════════════════════════════════ */
+
+.chip-group {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-sm);
+}
+
+.chip {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  background-color: var(--color-bg-primary);
+  transition: all var(--transition-fast);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+.chip.sel {
+  border-color: var(--color-primary);
+  background-color: rgba(37, 99, 235, 0.05);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ALERT / ALERT BOX
+   ═══════════════════════════════════════════════════════════════ */
+
+.alert {
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: var(--spacing-md) 0;
+}
+
+.alert-info {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.alert-success {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+.alert-warning {
+  background-color: #fffbeb;
+  border: 1px solid #fbbf24;
+  color: #92400e;
+}
+
+.alert-danger {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.alert svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHECKBOX & RADIO
+   ═══════════════════════════════════════════════════════════════ */
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.checkbox-label,
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  user-select: none;
+}
+
+.checkbox-label:hover,
+.radio-label:hover {
+  color: var(--color-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .btn {
+    height: 32px;
+    font-size: 12px;
+    padding: 0 var(--spacing-lg);
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

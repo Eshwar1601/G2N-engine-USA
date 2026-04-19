@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akrivia HCM - Gross to Net Calculator</title>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/themes.css">
+  <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ═══════════════════════════════════════════════════════════
+         TOPBAR
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-mark">A</div>
+        <span class="logo-text">Akrivia <span class="logo-hcm">HCM</span></span>
+      </div>
+      
+      <div class="breadcrumb">
+        <a href="#">Home</a>
+        <span>›</span>
+        <span class="current">Gross to Net Calculator</span>
+      </div>
+      
+      <div class="topbar-spacer"></div>
+      
+      <div class="avatar" onclick="openFinancialManager()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+        </svg>
+        <span class="avatar-badge">Financial Manager</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TABS
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="tabs">
+      <button class="tab active" data-tab="earning" onclick="switchTab('earning')">Earning</button>
+      <button class="tab" data-tab="federal" onclick="switchTab('federal')">Federal</button>
+      <button class="tab" data-tab="state" onclick="switchTab('state')">State or Local Taxes</button>
+      <button class="tab" data-tab="benefits" onclick="switchTab('benefits')">Benefits</button>
+      <button class="tab" data-tab="paycheck" onclick="switchTab('paycheck')">Paycheck</button>
+      <button class="tab" data-tab="summary" onclick="switchTab('summary')">Summary</button>
+      <div class="tab-more">More ▾</div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PAGE CONTENT
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="page-content">
+      <div class="page-wrap">
+
+        <!-- ═══════════════════════════════════════════════════════════
+             EARNING TAB
+             ═══════════════════════════════════════════════════════════ -->
+        <div id="tab-earning" class="tab-pane active">
+          <div class="page-head">
+            <button class="back-btn" onclick="goBack()">‹</button>
+            <h1 class="page-title">Add Earning Setup</h1>
+            <span class="saved-tag" id="saved-status">✓ Saved</span>
+          </div>
+
+          <!-- Employee Information Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+                </svg>
+                <span>Employee Information</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="grid grid-2">
+                <div class="field">
+                  <label class="field-label">Employee Name <span class="field-label-required">*</span></label>
+                  <input type="text" id="f-emp-name" class="emp-input" placeholder="e.g. John Smith">
+                  <div class="field-error" id="err-emp-name"></div>
+                </div>
+                <div class="field">
+                  <label class="field-label">Employee ID <span class="field-label-required">*</span></label>
+                  <input type="text" id="f-emp-id" class="emp-input" placeholder="e.g. EMP-001">
+                  <div class="field-error" id="err-emp-id"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pay Frequency -->
+          <div class="card">
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">Pay Frequency <span class="field-label-required">*</span></label>
+                <select id="f-freq" onchange="handleFrequencyChange()">
+                  <option value="">-- Select --</option>
+                  <option value="52">Weekly</option>
+                  <option value="26">Biweekly</option>
+                  <option value="24">Semi-Monthly</option>
+                  <option value="12">Monthly</option>
+                </select>
+                <div class="field-error" id="err-freq"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pay Components -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-header-title">
+                <span>Pay Components</span>
+              </div>
+              <button class="btn btn-sm btn-primary" onclick="addPayComponent()" style="margin-left: auto;">+ Add Component</button>
+            </div>
+            <div class="card-body">
+              <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background-color: var(--color-bg-secondary);">
+                  <tr>
+                    <th style="text-align: left; padding: 12px; border-bottom: 1px solid var(--color-border-light); font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">TYPE</th>
+                    <th style="text-align: left; padding: 12px; border-bottom: 1px solid var(--color-border-light); font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">METHOD / HOURS</th>
+                    <th style="text-align: left; padding: 12px; border-bottom: 1px solid var(--color-border-light); font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">AMOUNT / RATE</th>
+                    <th style="text-align: center; padding: 12px; border-bottom: 1px solid var(--color-border-light); font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="pay-components-list">
+                  <tr id="empty-component-row">
+                    <td colspan="4" style="text-align: center; padding: 20px; color: var(--color-text-tertiary);">No components added yet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Supplemental Wages -->
+          <div class="card">
+            <div class="card-header">
+              <span>Supplemental Wages</span>
+            </div>
+            <div class="card-body">
+              <div class="toggle-row">
+                <label class="toggle-label">Include Supplemental Wages?</label>
+                <button class="toggle" id="tgl-supplemental" onclick="toggleSupplemental()" data-state="off"></button>
+              </div>
+              <div class="field-description" style="margin-top: 4px;">Bonuses, commissions, overtime premiums, etc.</div>
+
+              <div id="supplemental-section" style="display: none; margin-top: 16px;">
+                <div class="field">
+                  <label class="field-label">Supplemental Amount</label>
+                  <div class="curr-wrap">
+                    <div class="curr-symbol">$</div>
+                    <input type="number" id="f-supp-amount" class="curr-input" placeholder="0.00" step="0.01">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overtime Pay -->
+          <div class="card">
+            <div class="card-header">
+              <span>Overtime Pay</span>
+            </div>
+            <div class="card-body">
+              <div class="toggle-row">
+                <label class="toggle-label">Enable Overtime Pay</label>
+                <button class="toggle" id="tgl-overtime" onclick="toggleOvertime()" data-state="off"></button>
+              </div>
+              <div class="field-description" style="margin-top: 4px;">OT is treated as supplemental wages — added to gross and taxed via aggregate method</div>
+
+              <div id="overtime-section" style="display: none; margin-top: 16px;">
+                <div class="grid grid-2">
+                  <div class="field">
+                    <label class="field-label">Regular Hours</label>
+                    <input type="number" id="f-regular-hours" class="emp-input" placeholder="0" step="0.5">
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Overtime Hours</label>
+                    <input type="number" id="f-overtime-hours" class="emp-input" placeholder="0" step="0.5">
+                  </div>
+                </div>
+                <div class="field" style="margin-top: 12px;">
+                  <label class="field-label">OT Multiplier (e.g., 1.5x)</label>
+                  <input type="number" id="f-ot-multiplier" class="emp-input" placeholder="1.5" step="0.1" min="1">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pay Date -->
+          <div class="card">
+            <div class="card-header">
+              <span>Pay Date</span>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">Date <span class="field-label-required">*</span></label>
+                <input type="date" id="f-date" class="emp-input">
+                <div class="field-error" id="err-date"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Footer -->
+          <div class="card-footer">
+            <button class="btn btn-cancel" onclick="resetEarningForm()">Cancel</button>
+            <button class="btn btn-save" onclick="saveEarningForm()">Save & Continue</button>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             FEDERAL TAB (Placeholder)
+             ═══════════════════════════════════════════════════════════ -->
+        <div id="tab-federal" class="tab-pane" style="display: none;">
+          <div class="page-head">
+            <button class="back-btn" onclick="goBack()">‹</button>
+            <h1 class="page-title">Federal Withholding</h1>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p style="color: var(--color-text-secondary);">Federal withholding setup coming soon...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             STATE TAB (Placeholder)
+             ═══════════════════════════════════════════════════════════ -->
+        <div id="tab-state" class="tab-pane" style="display: none;">
+          <div class="page-head">
+            <button class="back-btn" onclick="goBack()">‹</button>
+            <h1 class="page-title">State or Local Taxes</h1>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p style="color: var(--color-text-secondary);">State tax setup coming soon...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             BENEFITS TAB (Placeholder)
+             ═══════════════════════════════════════════════════════════ -->
+        <div id="tab-benefits" class="tab-pane" style="display: none;">
+          <div class="page-head">
+            <button class="back-btn" onclick="goBack()">‹</button>
+            <h1 class="page-title">Benefits</h1>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p style="color: var(--color-text-secondary);">Benefits setup coming soon...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             PAYCHECK TAB (Placeholder)
+             ═══════════════════════════════════════════════════════════ -->
+        <div id="tab-paycheck" class="tab-pane" style="display: none;">
+          <div class="page-head">
+            <button class="back-btn" onclick="goBack()">‹</button>
+            <h1 class="page-title">Paycheck</h1>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p style="color: var(--color-text-secondary);">Paycheck preview coming soon...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             SUMMARY TAB (Placeholder)
+             ═══════════════════════════════════════════════════════════ -->
+        <div id="tab-summary" class="tab-pane" style="display: none;">
+          <div class="page-head">
+            <button class="back-btn" onclick="goBack()">‹</button>
+            <h1 class="page-title">Summary</h1>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p style="color: var(--color-text-secondary);">Summary coming soon...</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" style="position: fixed; bottom: 24px; right: 24px; background: var(--color-text-primary); color: white; border-radius: 8px; padding: 12px 16px; font-size: 13px; font-weight: 500; display: none; z-index: 200; box-shadow: 0 4px 20px rgba(0,0,0,0.15); animation: slideInRight 0.3s ease-out;">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Scripts - Load in order -->
+  <script src="../src/js/config/constants.js"></script>
+  <script src="../src/js/store/employeeStore.js"></script>
+  <script src="../src/js/store/formState.js"></script>
+  
+  <script src="../src/js/utils/formatters.js"></script>
+  <script src="../src/js/utils/validators.js"></script>
+  <script src="../src/js/utils/helpers.js"></script>
+  
+  <script src="../src/js/components/topbar.js"></script>
+  <script src="../src/js/components/tabs.js"></script>
+  
+  <script src="../src/js/pages/earning.js"></script>
+  <script src="../src/js/pages/federal.js"></script>
+  <script src="../src/js/pages/state.js"></script>
+  <script src="../src/js/pages/benefits.js"></script>
+  <script src="../src/js/pages/paycheck.js"></script>
+  <script src="../src/js/pages/summary.js"></script>
+  
+  <script src="../src/js/services/payrollService.js"></script>
+  
+  <script src="../src/js/app.js"></script>
+</body>
+</html>

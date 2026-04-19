@@ -1,0 +1,530 @@
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS CSS - TRANSITIONS & EFFECTS
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   KEYFRAME ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TRANSITION CLASSES
+   ═══════════════════════════════════════════════════════════════ */
+
+.fade-in {
+  animation: fadeIn var(--transition-normal) ease-in-out;
+}
+
+.fade-out {
+  animation: fadeOut var(--transition-normal) ease-in-out;
+}
+
+.slide-in-up {
+  animation: slideInUp var(--transition-normal) ease-out;
+}
+
+.slide-in-down {
+  animation: slideInDown var(--transition-normal) ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft var(--transition-normal) ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight var(--transition-normal) ease-out;
+}
+
+.scale-in {
+  animation: scaleIn var(--transition-normal) ease-out;
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+.bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUTTON HOVER EFFECTS
+   ═══════════════════════════════════════════════════════════════ */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INPUT ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  transition: border-color var(--transition-fast), 
+              box-shadow var(--transition-fast),
+              background-color var(--transition-fast);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  transition: border-color var(--transition-fast), 
+              box-shadow var(--transition-fast);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CARD HOVER EFFECTS
+   ═══════════════════════════════════════════════════════════════ */
+
+.card {
+  transition: box-shadow var(--transition-normal),
+              transform var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card.clickable {
+  cursor: pointer;
+}
+
+.card.clickable:hover {
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LINK ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+a {
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width var(--transition-fast);
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LOADING SPINNER
+   ═══════════════════════════════════════════════════════════════ */
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--color-border-light);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.spinner-lg {
+  width: 32px;
+  height: 32px;
+  border-width: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SKELETON LOADING
+   ═══════════════════════════════════════════════════════════════ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-secondary) 25%,
+    var(--color-bg-primary) 50%,
+    var(--color-bg-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-text {
+  height: 16px;
+  margin-bottom: var(--spacing-md);
+}
+
+.skeleton-title {
+  height: 24px;
+  margin-bottom: var(--spacing-lg);
+  width: 60%;
+}
+
+.skeleton-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODAL/DRAWER ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.modal {
+  animation: fadeIn var(--transition-normal) ease-out;
+}
+
+.modal.closing {
+  animation: fadeOut var(--transition-normal) ease-out;
+}
+
+.modal-content {
+  animation: slideInUp var(--transition-normal) ease-out;
+}
+
+.drawer {
+  animation: slideInRight var(--transition-normal) ease-out;
+}
+
+.drawer.closing {
+  animation: slideInLeft var(--transition-normal) ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOOLTIP ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.tooltip.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NOTIFICATION ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.notification {
+  animation: slideInRight var(--transition-normal) ease-out;
+}
+
+.notification.closing {
+  animation: slideInLeft var(--transition-normal) ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FIELD ERROR ANIMATION
+   ═══════════════════════════════════════════════════════════════ */
+
+.field.error input,
+.field.error select,
+.field.error textarea {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EXPAND/COLLAPSE ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.accordion {
+  transition: max-height var(--transition-normal) ease-out;
+  overflow: hidden;
+}
+
+.accordion.collapsed {
+  max-height: 0;
+}
+
+.accordion.expanded {
+  max-height: 1000px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROGRESS ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.progress-bar {
+  transition: width var(--transition-normal) ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HOVER EFFECTS
+   ═══════════════════════════════════════════════════════════════ */
+
+.hover-lift {
+  transition: transform var(--transition-fast), 
+              box-shadow var(--transition-fast);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.hover-scale {
+  transition: transform var(--transition-fast);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-darken {
+  transition: background-color var(--transition-fast);
+}
+
+.hover-darken:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DISABLED STATE ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+button:disabled,
+input:disabled,
+select:disabled {
+  transition: opacity var(--transition-fast);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TAB SWITCH ANIMATION
+   ═══════════════════════════════════════════════════════════════ */
+
+.tab-content {
+  animation: fadeIn var(--transition-fast) ease-in-out;
+}
+
+.tab-content.hidden {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SUCCESS/ERROR ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+.success {
+  animation: slideInLeft var(--transition-normal) ease-out;
+}
+
+.error {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REDUCED MOTION SUPPORT
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .spinner,
+  .pulse,
+  .bounce,
+  .shimmer {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DARK MODE ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: dark) {
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-bg-primary) 25%,
+      #2d3748 50%,
+      var(--color-bg-primary) 75%
+    );
+  }
+
+  .hover-darken:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}

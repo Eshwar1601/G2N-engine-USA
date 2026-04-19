@@ -1,0 +1,106 @@
+<!-- Benefits Tab Template -->
+<div id="tab-benefits" class="tab-pane" style="display: none;">
+  <div class="page-head">
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <h1 class="page-title">Benefits & Deductions</h1>
+    <span class="saved-tag" id="benefits-saved-status" style="display: none;">✓ Saved</span>
+  </div>
+
+  <!-- Benefits Instructions Card -->
+  <div class="card">
+    <div class="card-header">
+      <span>Benefits Overview</span>
+    </div>
+    <div class="card-body">
+      <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0;">
+        Add employee benefits and deductions. Pre-tax deductions reduce taxable income. Post-tax deductions do not.
+      </p>
+    </div>
+  </div>
+
+  <!-- Benefits Table -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-title">
+        <span>Deductions</span>
+      </div>
+      <button class="btn btn-sm btn-primary" onclick="addBenefitDeduction()" style="margin-left: auto;">+ Add Deduction</button>
+    </div>
+    <div class="card-body">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead style="background-color: var(--color-bg-secondary);">
+          <tr>
+            <th style="text-align: left; padding: 12px; border-bottom: 1px solid var(--color-border-light); font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">TYPE</th>
+            <th style="text-align: left; padding: 12px; border-bottom: 1px solid var(--color-border-light); font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">METHOD</th>
+            <th style="text-align: left; padding: 12px; border-bottom: 1px solid var(--color-border-light); font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">AMOUNT</th>
+            <th style="text-align: center; padding: 12px; border-bottom: 1px solid var(--color-border-light); font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">ACTION</th>
+          </tr>
+        </thead>
+        <tbody id="benefits-list">
+          <tr id="empty-benefit-row">
+            <td colspan="4" style="text-align: center; padding: 20px; color: var(--color-text-tertiary);">No benefits added yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Benefits Summary -->
+  <div class="card">
+    <div class="card-header">
+      <span>Summary</span>
+    </div>
+    <div class="card-body">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 13px;">
+        <div>
+          <div style="color: var(--color-text-tertiary); margin-bottom: 4px; font-size: 12px;">Pre-Tax Deductions</div>
+          <div style="font-weight: 600; font-size: 16px; color: var(--color-primary);">
+            <span id="pretax-total">$0.00</span>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px;">Reduces taxable income</div>
+        </div>
+        <div>
+          <div style="color: var(--color-text-tertiary); margin-bottom: 4px; font-size: 12px;">Post-Tax Deductions</div>
+          <div style="font-weight: 600; font-size: 16px; color: var(--color-primary);">
+            <span id="posttax-total">$0.00</span>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px;">Does not reduce taxable income</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reference Card -->
+  <div class="card">
+    <div class="card-header">
+      <span>Benefit Types Reference</span>
+    </div>
+    <div class="card-body" style="font-size: 12px; line-height: 1.8;">
+      <div style="margin-bottom: 12px;">
+        <strong>Pre-Tax (Reduce Taxable Income):</strong>
+        <div style="color: var(--color-text-secondary); margin-top: 4px;">
+          • Health Insurance<br>
+          • Dental Insurance<br>
+          • Vision Insurance<br>
+          • HSA (Health Savings Account)<br>
+          • FSA (Flexible Spending Account)<br>
+          • 401(k) Retirement Plan
+        </div>
+      </div>
+      <div>
+        <strong>Post-Tax (Do Not Reduce Taxable Income):</strong>
+        <div style="color: var(--color-text-secondary); margin-top: 4px;">
+          • Life Insurance<br>
+          • Roth IRA Contributions<br>
+          • Other Employee Paid Benefits
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Footer -->
+  <div class="card-footer">
+    <button class="btn btn-cancel" onclick="resetBenefitsForm()">Cancel</button>
+    <button class="btn btn-save" onclick="saveBenefitsForm()">Save & Continue</button>
+  </div>
+</div>

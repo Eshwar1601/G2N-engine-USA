@@ -1,0 +1,118 @@
+<!-- State/Local Taxes Tab Template -->
+<div id="tab-state" class="tab-pane" style="display: none;">
+  <div class="page-head">
+    <button class="back-btn" onclick="goBack()">‹</button>
+    <h1 class="page-title">State or Local Taxes</h1>
+    <span class="saved-tag" id="state-saved-status" style="display: none;">✓ Saved</span>
+  </div>
+
+  <!-- Same State Toggle Card -->
+  <div class="card">
+    <div class="card-header">
+      <span>Residence & Work Location</span>
+    </div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <label class="toggle-label">Do you live and work in the same state?</label>
+        <button class="toggle" id="tgl-same-state" onclick="toggleSameState()" data-state="yes"></button>
+      </div>
+
+      <!-- Same State: Single State Selector -->
+      <div id="same-state-section" style="margin-top: 16px;">
+        <div class="field">
+          <label class="field-label">Select State <span class="field-label-required">*</span></label>
+          <select id="f-state-single" onchange="handleStateChange()">
+            <option value="">-- Select a State --</option>
+          </select>
+          <div class="field-error" id="err-state-single"></div>
+        </div>
+      </div>
+
+      <!-- Different States: Residence + Work State -->
+      <div id="diff-state-section" style="display: none;">
+        <div class="grid grid-2">
+          <div class="field">
+            <label class="field-label">Residence State <span class="field-label-required">*</span></label>
+            <select id="f-residence-state" onchange="handleResidenceStateChange()">
+              <option value="">-- Select Residence State --</option>
+            </select>
+            <div class="field-error" id="err-residence-state"></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Work State <span class="field-label-required">*</span></label>
+            <select id="f-work-state" onchange="handleWorkStateChange()">
+              <option value="">-- Select Work State --</option>
+            </select>
+            <div class="field-error" id="err-work-state"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Address Detection Card -->
+  <div class="card">
+    <div class="card-header">
+      <span>Advanced: Full Address Detection</span>
+    </div>
+    <div class="card-body">
+      <div class="toggle-row">
+        <label class="toggle-label">Use full address for jurisdiction detection?</label>
+        <button class="toggle" id="tgl-full-address" onclick="toggleFullAddress()" data-state="off"></button>
+      </div>
+      <div class="field-description" style="margin-top: 4px;">Detects city, county, and special district taxes automatically</div>
+
+      <!-- Full Address Inputs -->
+      <div id="full-address-section" style="display: none; margin-top: 16px;">
+        <div class="grid grid-2">
+          <div class="field">
+            <label class="field-label">Home Address <span class="field-label-required">*</span></label>
+            <input type="text" id="f-home-address" class="emp-input" placeholder="e.g. 1234 Main St, Philadelphia, PA 19103">
+            <div class="field-error" id="err-home-address"></div>
+          </div>
+          <div class="field">
+            <label class="field-label">Work Address <span class="field-label-required">*</span></label>
+            <input type="text" id="f-work-address" class="emp-input" placeholder="e.g. 456 Oak Ave, Pittsburgh, PA 15219">
+            <div class="field-error" id="err-work-address"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="detectJurisdictions()" style="width: 100%; margin-top: 12px;">
+          Detect Jurisdictions
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detected Jurisdictions Results -->
+  <div id="jurisdictions-results" style="display: none;">
+    <div class="card">
+      <div class="card-header">
+        <span>Detected Tax Jurisdictions</span>
+      </div>
+      <div class="card-body">
+        <div class="grid grid-2">
+          <!-- Home Jurisdictions -->
+          <div>
+            <h4 style="font-size: 13px; font-weight: 600; margin-bottom: 12px; color: #16a34a;">Home Jurisdictions</h4>
+            <div id="home-jurisdictions-list" style="font-size: 12px; line-height: 1.8;"></div>
+          </div>
+          <!-- Work Jurisdictions -->
+          <div>
+            <h4 style="font-size: 13px; font-weight: 600; margin-bottom: 12px; color: #2563eb;">Work Jurisdictions</h4>
+            <div id="work-jurisdictions-list" style="font-size: 12px; line-height: 1.8;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tax Jurisdictions Cards -->
+  <div id="tax-forms-container"></div>
+
+  <!-- Form Footer -->
+  <div class="card-footer">
+    <button class="btn btn-cancel" onclick="resetStateForm()">Cancel</button>
+    <button class="btn btn-save" onclick="saveStateForm()">Save & Continue</button>
+  </div>
+</div>
